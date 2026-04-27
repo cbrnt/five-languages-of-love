@@ -1,0 +1,112 @@
+<h2>Структура проекта и деплой</h2>
+<p class="subtitle">Docker Compose + VPS</p>
+
+<div style="display: flex; gap: 16px; flex-wrap: wrap;">
+
+  <!-- Project structure -->
+  <div style="flex: 1; min-width: 260px;">
+    <h3>Структура файлов</h3>
+    <div style="background: #1a1e2a; border: 1px solid #4a9eff30; border-radius: 10px; padding: 16px; font-family: monospace; font-size: 12px; line-height: 2; color: #ccc;">
+      <span style="color:#4a9eff">five-languages-of-love/</span><br>
+      ├── <span style="color:#4eff7a">bot/</span><br>
+      │&nbsp;&nbsp; ├── <span style="color:#aaa">handlers/</span>&nbsp;&nbsp;<span style="color:#555"># команды /add, /list…</span><br>
+      │&nbsp;&nbsp; ├── <span style="color:#aaa">services/</span>&nbsp;&nbsp;<span style="color:#555"># бизнес-логика</span><br>
+      │&nbsp;&nbsp; ├── <span style="color:#aaa">models/</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#555"># SQLAlchemy</span><br>
+      │&nbsp;&nbsp; ├── <span style="color:#aaa">tasks/</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#555"># Celery tasks</span><br>
+      │&nbsp;&nbsp; ├── <span style="color:#aaa">ideas/</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#555"># банк идей (JSON)</span><br>
+      │&nbsp;&nbsp; └── <span style="color:#aaa">main.py</span><br>
+      ├── <span style="color:#f39c12">alembic/</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#555"># миграции БД</span><br>
+      ├── <span style="color:#e74c3c">docker-compose.yml</span><br>
+      ├── <span style="color:#e74c3c">Dockerfile</span><br>
+      ├── <span style="color:#9b59b6">.env.example</span><br>
+      └── <span style="color:#aaa">requirements.txt</span>
+    </div>
+  </div>
+
+  <!-- Docker Compose services -->
+  <div style="flex: 1; min-width: 260px;">
+    <h3>Docker Compose — сервисы</h3>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="background: #1a2a1a; border: 1px solid #4eff7a50; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="color: #4eff7a; font-weight: 700; font-size: 13px;">🤖 bot</div>
+          <div style="color: #aaa; font-size: 11px;">aiogram, обработка сообщений</div>
+        </div>
+        <span style="background:#2a3a2a; color:#4eff7a; padding:2px 8px; border-radius:4px; font-size:10px;">Python</span>
+      </div>
+      <div style="background: #1a2a1a; border: 1px solid #4eff7a50; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="color: #4eff7a; font-weight: 700; font-size: 13px;">⚙️ celery_worker</div>
+          <div style="color: #aaa; font-size: 11px;">отправка уведомлений</div>
+        </div>
+        <span style="background:#2a3a2a; color:#4eff7a; padding:2px 8px; border-radius:4px; font-size:10px;">Python</span>
+      </div>
+      <div style="background: #1a2a1a; border: 1px solid #4eff7a50; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="color: #f39c12; font-weight: 700; font-size: 13px;">🕐 celery_beat</div>
+          <div style="color: #aaa; font-size: 11px;">планировщик расписаний</div>
+        </div>
+        <span style="background:#2a2a1a; color:#f39c12; padding:2px 8px; border-radius:4px; font-size:10px;">Python</span>
+      </div>
+      <div style="background: #1a1a2e; border: 1px solid #9b59b650; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="color: #9b59b6; font-weight: 700; font-size: 13px;">🐘 postgres</div>
+          <div style="color: #aaa; font-size: 11px;">основная БД</div>
+        </div>
+        <span style="background:#2a1a3a; color:#9b59b6; padding:2px 8px; border-radius:4px; font-size:10px;">pg:15</span>
+      </div>
+      <div style="background: #2a1a1a; border: 1px solid #e74c3c50; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="color: #e74c3c; font-weight: 700; font-size: 13px;">⚡ redis</div>
+          <div style="color: #aaa; font-size: 11px;">брокер задач</div>
+        </div>
+        <span style="background:#3a1a1a; color:#e74c3c; padding:2px 8px; border-radius:4px; font-size:10px;">redis:7</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Deploy steps -->
+<div class="section" style="margin-top: 24px;">
+  <h3>Деплой на VPS — 5 шагов</h3>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+    <div style="flex:1; min-width:140px; background:#1a1e2a; border:1px solid #4a9eff30; border-radius:8px; padding:12px; text-align:center;">
+      <div style="font-size:20px;">🖥️</div>
+      <div style="color:#4a9eff; font-weight:700; font-size:12px; margin:4px 0;">1. VPS</div>
+      <div style="color:#aaa; font-size:11px;">Hetzner CX22<br>Ubuntu 22.04<br>~4€/мес</div>
+    </div>
+    <div style="flex:1; min-width:140px; background:#1a1e2a; border:1px solid #4a9eff30; border-radius:8px; padding:12px; text-align:center;">
+      <div style="font-size:20px;">🐳</div>
+      <div style="color:#4a9eff; font-weight:700; font-size:12px; margin:4px 0;">2. Docker</div>
+      <div style="color:#aaa; font-size:11px;">Установить<br>Docker +<br>Compose</div>
+    </div>
+    <div style="flex:1; min-width:140px; background:#1a1e2a; border:1px solid #4a9eff30; border-radius:8px; padding:12px; text-align:center;">
+      <div style="font-size:20px;">📦</div>
+      <div style="color:#4a9eff; font-weight:700; font-size:12px; margin:4px 0;">3. Код</div>
+      <div style="color:#aaa; font-size:11px;">git clone<br>заполнить<br>.env</div>
+    </div>
+    <div style="flex:1; min-width:140px; background:#1a1e2a; border:1px solid #4a9eff30; border-radius:8px; padding:12px; text-align:center;">
+      <div style="font-size:20px;">🚀</div>
+      <div style="color:#4a9eff; font-weight:700; font-size:12px; margin:4px 0;">4. Запуск</div>
+      <div style="color:#aaa; font-size:11px;">docker compose<br>up -d<br>+ миграции</div>
+    </div>
+    <div style="flex:1; min-width:140px; background:#1a1e2a; border:1px solid #4a9eff30; border-radius:8px; padding:12px; text-align:center;">
+      <div style="font-size:20px;">🔗</div>
+      <div style="color:#4a9eff; font-weight:700; font-size:12px; margin:4px 0;">5. Webhook</div>
+      <div style="color:#aaa; font-size:11px;">Зарегистрировать<br>Telegram<br>webhook</div>
+    </div>
+  </div>
+</div>
+
+<!-- ENV variables -->
+<div class="section" style="margin-top: 20px;">
+  <h3>Переменные окружения (.env)</h3>
+  <div style="background: #1a1e2a; border: 1px solid #4a9eff20; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 12px; color: #ccc; line-height: 2;">
+    <span style="color:#f39c12">BOT_TOKEN</span>=<span style="color:#4eff7a">your_telegram_bot_token</span><br>
+    <span style="color:#f39c12">ANTHROPIC_API_KEY</span>=<span style="color:#4eff7a">sk-ant-...</span><br>
+    <span style="color:#f39c12">DATABASE_URL</span>=<span style="color:#4eff7a">postgresql+asyncpg://...</span><br>
+    <span style="color:#f39c12">REDIS_URL</span>=<span style="color:#4eff7a">redis://redis:6379/0</span><br>
+    <span style="color:#f39c12">WEBHOOK_URL</span>=<span style="color:#4eff7a">https://your-domain.com/webhook</span>
+  </div>
+</div>

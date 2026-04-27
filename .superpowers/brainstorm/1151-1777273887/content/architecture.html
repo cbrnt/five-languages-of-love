@@ -1,0 +1,70 @@
+<h2>Архитектура бота «5 языков любви»</h2>
+<p class="subtitle">Подход B — Python + PostgreSQL + Redis</p>
+
+<div style="display: flex; flex-direction: column; gap: 16px; margin-top: 24px;">
+
+  <!-- Telegram -->
+  <div style="background: #1a1a2e; border: 2px solid #4a9eff; border-radius: 12px; padding: 16px; text-align: center;">
+    <div style="font-size: 24px; margin-bottom: 4px;">📱</div>
+    <div style="font-weight: 700; color: #4a9eff; font-size: 15px;">Telegram</div>
+    <div style="color: #aaa; font-size: 12px;">Пользователь взаимодействует через чат</div>
+  </div>
+
+  <div style="text-align: center; color: #666; font-size: 20px;">⇅</div>
+
+  <!-- Bot layer -->
+  <div style="background: #1a2a1a; border: 2px solid #4eff7a; border-radius: 12px; padding: 16px;">
+    <div style="font-weight: 700; color: #4eff7a; font-size: 15px; margin-bottom: 12px;">🤖 aiogram 3.x (бот)</div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <span style="background: #2a3a2a; border: 1px solid #4eff7a40; border-radius: 6px; padding: 6px 10px; font-size: 12px; color: #ccc;">👤 Управление пользователями</span>
+      <span style="background: #2a3a2a; border: 1px solid #4eff7a40; border-radius: 6px; padding: 6px 10px; font-size: 12px; color: #ccc;">👥 Список людей + языки любви</span>
+      <span style="background: #2a3a2a; border: 1px solid #4eff7a40; border-radius: 6px; padding: 6px 10px; font-size: 12px; color: #ccc;">📝 Тест на язык любви</span>
+      <span style="background: #2a3a2a; border: 1px solid #4eff7a40; border-radius: 6px; padding: 6px 10px; font-size: 12px; color: #ccc;">⚙️ Настройка уведомлений</span>
+    </div>
+  </div>
+
+  <!-- Middle row: PostgreSQL + Redis + Claude -->
+  <div style="display: flex; gap: 12px;">
+
+    <div style="flex: 1; background: #1a1a2e; border: 2px solid #9b59b6; border-radius: 12px; padding: 14px; text-align: center;">
+      <div style="font-size: 20px; margin-bottom: 4px;">🐘</div>
+      <div style="font-weight: 700; color: #9b59b6; font-size: 13px;">PostgreSQL</div>
+      <div style="color: #aaa; font-size: 11px; margin-top: 6px; text-align: left;">
+        • users<br>
+        • people<br>
+        • love_languages<br>
+        • notification_settings<br>
+        • quiz_sessions
+      </div>
+    </div>
+
+    <div style="flex: 1; background: #2a1a1a; border: 2px solid #e74c3c; border-radius: 12px; padding: 14px; text-align: center;">
+      <div style="font-size: 20px; margin-bottom: 4px;">⚡</div>
+      <div style="font-weight: 700; color: #e74c3c; font-size: 13px;">Redis + Celery</div>
+      <div style="color: #aaa; font-size: 11px; margin-top: 6px; text-align: left;">
+        • Очередь задач<br>
+        • Умный планировщик<br>
+        • Персистентность<br>
+        • Celery Beat (cron)
+      </div>
+    </div>
+
+    <div style="flex: 1; background: #1a2a2a; border: 2px solid #1abc9c; border-radius: 12px; padding: 14px; text-align: center;">
+      <div style="font-size: 20px; margin-bottom: 4px;">🧠</div>
+      <div style="font-weight: 700; color: #1abc9c; font-size: 13px;">Claude API</div>
+      <div style="color: #aaa; font-size: 11px; margin-top: 6px; text-align: left;">
+        • Генерация идей<br>
+        • Персонализация<br>
+        • Банк идей (фолбек)<br>
+        • Haiku (дёшево)
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Docker Compose -->
+  <div style="background: #1a1e2a; border: 2px dashed #4a9eff60; border-radius: 12px; padding: 12px; text-align: center;">
+    <div style="color: #4a9eff80; font-size: 12px; font-weight: 600;">🐳 Docker Compose — всё в одном стеке на VPS</div>
+  </div>
+
+</div>

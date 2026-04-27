@@ -1,0 +1,138 @@
+<h2>Структура данных и ключевые сценарии</h2>
+<p class="subtitle">База данных + главные пользовательские потоки</p>
+
+<!-- DB Schema -->
+<div class="section">
+  <h3>Схема базы данных</h3>
+  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+
+    <div style="background: #1a1a2e; border: 2px solid #9b59b6; border-radius: 10px; padding: 14px; min-width: 160px; flex: 1;">
+      <div style="color: #9b59b6; font-weight: 700; font-size: 13px; margin-bottom: 8px;">users</div>
+      <div style="font-size: 11px; color: #ccc; line-height: 1.8;">
+        🔑 telegram_id<br>
+        timezone<br>
+        created_at<br>
+        is_active
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; color: #555; font-size: 18px;">→</div>
+
+    <div style="background: #1a2a1a; border: 2px solid #4eff7a; border-radius: 10px; padding: 14px; min-width: 160px; flex: 1;">
+      <div style="color: #4eff7a; font-weight: 700; font-size: 13px; margin-bottom: 8px;">people</div>
+      <div style="font-size: 11px; color: #ccc; line-height: 1.8;">
+        🔑 id<br>
+        🔗 user_id<br>
+        name<br>
+        love_language<br>
+        notes
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; color: #555; font-size: 18px;">→</div>
+
+    <div style="background: #2a1a1a; border: 2px solid #e74c3c; border-radius: 10px; padding: 14px; min-width: 160px; flex: 1;">
+      <div style="color: #e74c3c; font-weight: 700; font-size: 13px; margin-bottom: 8px;">notification_settings</div>
+      <div style="font-size: 11px; color: #ccc; line-height: 1.8;">
+        🔑 id<br>
+        🔗 person_id<br>
+        frequency_days<br>
+        last_sent_at<br>
+        next_send_at<br>
+        smart_mode (bool)<br>
+        is_active
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; color: #555; font-size: 18px;">+</div>
+
+    <div style="background: #1a2a2a; border: 2px solid #1abc9c; border-radius: 10px; padding: 14px; min-width: 160px; flex: 1;">
+      <div style="color: #1abc9c; font-weight: 700; font-size: 13px; margin-bottom: 8px;">quiz_sessions</div>
+      <div style="font-size: 11px; color: #ccc; line-height: 1.8;">
+        🔑 id<br>
+        🔗 user_id<br>
+        target_name<br>
+        current_step<br>
+        answers (JSONB)<br>
+        created_at
+      </div>
+    </div>
+
+    <div style="background: #1e1e1e; border: 2px solid #f39c12; border-radius: 10px; padding: 14px; min-width: 160px; flex: 1;">
+      <div style="color: #f39c12; font-weight: 700; font-size: 13px; margin-bottom: 8px;">sent_ideas</div>
+      <div style="font-size: 11px; color: #ccc; line-height: 1.8;">
+        🔑 id<br>
+        🔗 person_id<br>
+        idea_text<br>
+        sent_at<br>
+        <em style="color:#666">(не повторять идеи)</em>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Key Flows -->
+<div class="section" style="margin-top: 28px;">
+  <h3>Ключевые сценарии</h3>
+  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+
+    <!-- Flow 1 -->
+    <div style="flex: 1; min-width: 200px; background: #1a1e2a; border: 1px solid #4a9eff40; border-radius: 10px; padding: 14px;">
+      <div style="color: #4a9eff; font-weight: 700; font-size: 13px; margin-bottom: 10px;">➕ Добавить человека</div>
+      <div style="font-size: 11px; color: #ccc; line-height: 2;">
+        <span style="color:#4a9eff">/add</span><br>
+        ↓ Ввести имя<br>
+        ↓ Выбрать способ:<br>
+        &nbsp;&nbsp;• Вручную (из 5 вариантов)<br>
+        &nbsp;&nbsp;• Пройти тест (10 вопросов)<br>
+        ↓ Настроить уведомления<br>
+        ↓ Готово ✓
+      </div>
+    </div>
+
+    <!-- Flow 2 -->
+    <div style="flex: 1; min-width: 200px; background: #1a1e2a; border: 1px solid #4eff7a40; border-radius: 10px; padding: 14px;">
+      <div style="color: #4eff7a; font-weight: 700; font-size: 13px; margin-bottom: 10px;">🔔 Получить уведомление</div>
+      <div style="font-size: 11px; color: #ccc; line-height: 2;">
+        Celery Beat срабатывает<br>
+        ↓ Выбирает кому пора<br>
+        ↓ Claude генерирует 3 идеи<br>
+        ↓ Отправляет пользователю<br>
+        <br>
+        Кнопки ответа:<br>
+        &nbsp;&nbsp;✅ Сделано (сброс счётчика)<br>
+        &nbsp;&nbsp;⏰ Позже (сдвиг +1 день)<br>
+        &nbsp;&nbsp;🔄 Другие идеи
+      </div>
+    </div>
+
+    <!-- Flow 3 -->
+    <div style="flex: 1; min-width: 200px; background: #1a1e2a; border: 1px solid #e74c3c40; border-radius: 10px; padding: 14px;">
+      <div style="color: #e74c3c; font-weight: 700; font-size: 13px; margin-bottom: 10px;">⚙️ Умное расписание</div>
+      <div style="font-size: 11px; color: #ccc; line-height: 2;">
+        При добавлении:<br>
+        &nbsp;&nbsp;Выбрать важность (1–5)<br>
+        &nbsp;&nbsp;→ авто-частота в днях<br>
+        <br>
+        Гибкая корректировка:<br>
+        &nbsp;&nbsp;• Точное кол-во дней<br>
+        &nbsp;&nbsp;• Пауза / возобновление<br>
+        &nbsp;&nbsp;• Просмотр всего списка
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Love languages -->
+<div class="section" style="margin-top: 24px;">
+  <h3>5 языков любви</h3>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+    <span style="background:#2a1a3a; border:1px solid #9b59b6; border-radius:20px; padding:6px 14px; font-size:12px; color:#ccc;">💬 Слова признания</span>
+    <span style="background:#1a2a1a; border:1px solid #4eff7a; border-radius:20px; padding:6px 14px; font-size:12px; color:#ccc;">🤝 Помощь и забота</span>
+    <span style="background:#2a1a1a; border:1px solid #e74c3c; border-radius:20px; padding:6px 14px; font-size:12px; color:#ccc;">🎁 Подарки</span>
+    <span style="background:#1a1e2a; border:1px solid #4a9eff; border-radius:20px; padding:6px 14px; font-size:12px; color:#ccc;">⏱ Качественное время</span>
+    <span style="background:#1a2a2a; border:1px solid #1abc9c; border-radius:20px; padding:6px 14px; font-size:12px; color:#ccc;">🤗 Прикосновения</span>
+  </div>
+</div>
