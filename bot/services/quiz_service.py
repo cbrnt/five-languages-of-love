@@ -63,6 +63,10 @@ QUIZ_QUESTIONS = [
 def score_answers(answers: dict[int, str]) -> dict[str, int]:
     scores = {lang.value: 0 for lang in LoveLanguage}
     for step, choice in answers.items():
+        if not isinstance(step, int) or not (0 <= step < len(QUIZ_QUESTIONS)):
+            raise ValueError(f"Invalid quiz step: {step}")
+        if choice not in ("a", "b"):
+            raise ValueError(f"Invalid choice: {choice!r}")
         lang = QUIZ_QUESTIONS[step][choice][1]
         scores[lang.value] += 1
     return scores
