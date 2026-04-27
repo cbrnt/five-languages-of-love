@@ -11,12 +11,19 @@ services:
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U lovebot"]
       interval: 5s
+      timeout: 3s
       retries: 5
+      start_period: 10s
 
   redis:
     image: redis:7-alpine
     volumes:
       - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
 
   bot:
     build: .
@@ -45,7 +52,10 @@ services:
     command: celery -A bot.tasks.celery_app beat --loglevel=info
     env_file: .env
     depends_on:
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
     restart: always
 
   nginx:
