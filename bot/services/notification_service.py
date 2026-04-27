@@ -24,7 +24,7 @@ async def create_notification_settings(
     smart_mode: bool = True,
     manual_days: float | None = None,
 ) -> NotificationSettings:
-    frequency = manual_days if (not smart_mode and manual_days) else frequency_for_priority(priority)
+    frequency = manual_days if (not smart_mode and manual_days is not None) else frequency_for_priority(priority)
     next_send = compute_next_send_at(datetime.now(timezone.utc), frequency)
     ns = NotificationSettings(
         person_love_language_id=person_love_language_id,

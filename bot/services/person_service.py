@@ -57,7 +57,7 @@ async def get_person_by_name(session: AsyncSession, user_id: int, name: str) -> 
 async def delete_person(session: AsyncSession, person_id: str) -> None:
     result = await session.execute(select(Person).where(Person.id == person_id))
     person = result.scalar_one()
-    await session.delete(person)
+    session.delete(person)
     await session.commit()
 
 async def set_notifications_active(session: AsyncSession, person_id: str, is_active: bool) -> None:
