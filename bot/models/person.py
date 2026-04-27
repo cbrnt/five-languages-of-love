@@ -9,7 +9,7 @@ class Person(Base):
     id: Mapped[str] = mapped_column(primary_key=True, default=gen_uuid)
     user_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("users.telegram_id", ondelete="CASCADE"))
     name: Mapped[str] = mapped_column(String(100))
-    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )

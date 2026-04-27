@@ -11,7 +11,7 @@ class CustomIdea(Base):
         ForeignKey("person_love_languages.id", ondelete="CASCADE")
     )
     text: Mapped[str] = mapped_column(Text)
-    scheduled_for: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    scheduled_for: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     is_done: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
