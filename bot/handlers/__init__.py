@@ -1,5 +1,5 @@
 from aiogram import Router
+from bot.handlers import start
 
 router = Router()
-
-# Handler routers are included here as they are created in later tasks
+router.include_router(start.router)
