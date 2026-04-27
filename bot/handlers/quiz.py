@@ -45,7 +45,7 @@ async def quiz_answer(callback: CallbackQuery, state: FSMContext) -> None:
     choice = callback.data.split(":")[1]
     data = await state.get_data()
     step = data.get("quiz_step", 0)
-    answers = dict(data.get("quiz_answers", {}))
+    answers = {int(k): v for k, v in data.get("quiz_answers", {}).items()}
     answers[step] = choice
     step += 1
     await state.update_data(quiz_step=step, quiz_answers=answers)
