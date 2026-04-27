@@ -46,8 +46,9 @@ async def choose_timezone(callback: CallbackQuery, state: FSMContext) -> None:
     async for session in get_session():
         await get_or_create_user(session, telegram_id=callback.from_user.id, timezone=tz)
     await state.clear()
+    await callback.answer()
     await callback.message.edit_text(
-        f"✅ Часовой пояс сохранён.\n\n"
+        "✅ Часовой пояс сохранён.\n\n"
         "Теперь добавь первого человека командой /add\n"
         "Или посмотри свой список: /list"
     )
