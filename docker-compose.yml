@@ -60,16 +60,30 @@ services:
 
   nginx:
     image: nginx:alpine
+    environment:
+      NGINX_CONFIG: ${NGINX_CONFIG:-nginx.conf}
+    command: >
+      /bin/sh -c "cp /etc/nginx/custom/$${NGINX_CONFIG} /etc/nginx/conf.d/default.conf
+      && exec nginx -g 'daemon off;'"
     ports:
       - "80:80"
       - "443:443"
     volumes:
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./nginx.conf:/etc/nginx/custom/nginx.conf:ro
+      - ./nginx-init.conf:/etc/nginx/custom/nginx-init.conf:ro
       - certbot_www:/var/www/certbot
       - certbot_conf:/etc/letsencrypt
     depends_on:
       - bot
     restart: always
+
+  certbot:
+    image: certbot/certbot
+    volumes:
+      - certbot_www:/var/www/certbot
+      - certbot_conf:/etc/letsencrypt
+    profiles:
+      - tools
 
 volumes:
   postgres_data:
