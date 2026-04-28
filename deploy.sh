@@ -5,21 +5,27 @@ set -e
 curl -fsSL https://get.docker.com | sh
 systemctl enable docker
 
-# 2. Get SSL cert (replace YOUR_DOMAIN and YOUR_EMAIL)
-docker run --rm \
-  -v $(pwd)/certbot_conf:/etc/letsencrypt \
-  -v $(pwd)/certbot_www:/var/www/certbot \
-  -p 80:80 \
-  certbot/certbot certonly --standalone \
-  -d YOUR_DOMAIN --email YOUR_EMAIL --agree-tos --non-interactive
+# 2. Start app stack without SSL termination
+docker compose up -d postgres redis bot celery_worker celery_beat
 
-# 3. Start services
-docker compose up -d
+# 3. Start nginx on port 80 only for ACME challenge
+NGINX_CONFIG=nginx-init.conf docker compose up -d nginx
 
-# 4. Run migrations
+# 4. Get SSL cert through webroot (replace YOUR_DOMAIN and YOUR_EMAIL)
+docker compose run --rm certbot certonly --webroot \
+  -w /var/www/certbot \
+  -d cbrnt.tech \
+  --email cbrnt@yandex.ru \
+  --agree-tos \
+  --non-interactive
+
+# 5. Restart nginx with HTTPS config after cert issuance
+docker compose up -d nginx
+
+# 6. Run migrations
 docker compose exec bot alembic upgrade head
 
-# 5. Register webhook
+# 7. Register webhook
 BOT_TOKEN=$(grep BOT_TOKEN .env | cut -d= -f2)
 WEBHOOK_URL=$(grep WEBHOOK_URL .env | cut -d= -f2)
 WEBHOOK_SECRET=$(grep WEBHOOK_SECRET .env | cut -d= -f2)
